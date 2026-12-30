@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-0u26ya104Afv0Ex97ZEG5doDgfrm+SJB01Ltz/xsfqk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; worker-src blob:; connect-src 'self' https://tiles.openfreemap.org https://overpass.private.coffee https://overpass-api.de https://overpass.kumi.systems https://yu8rhax20i.execute-api.us-east-2.amazonaws.com https://otherwalk.auth.us-east-2.amazoncognito.com; object-src 'none'; base-uri 'none'; form-action 'none'" />
+    <script>
+      // Geolocation needs a secure context, and the host serves plain http without upgrading.
+      if (location.protocol === 'http:' && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) {
+        location.replace('https:' + location.href.slice(5));
+      }
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Otherwalk" />
+    <meta name="description" content="Your streets in a parallel universe. A walking game played on the real map." />
+    <meta name="theme-color" content="#101820" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="./icon-180.png" />
+    <title>Otherwalk</title>
+    <script type="module" crossorigin src="./assets/index-ucClfGF9.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/tuning-DlUmjlAN.js">
+    <link rel="stylesheet" crossorigin href="./assets/index-Di0lNpo0.css">
+  </head>
+  <body>
+    <div id="splash" role="dialog" aria-modal="true" aria-labelledby="splash-say">
+      <p class="splash-name">Otherwalk</p>
+      <h1 id="splash-say">Stay alert for cars and obey all applicable laws.</h1>
+      <div id="splash-ask" hidden>
+        <p>You play at your own risk.</p>
+        <p>By tapping “I agree” you accept the <a href="./terms.html">Terms of use</a> and <a href="./privacy.html">Privacy policy</a>.</p>
+        <button type="button" data-testid="agree">I agree</button>
+      </div>
+      <p id="splash-wait">Loading…</p>
+    </div>
+    <div id="map"></div>
+    <div id="ui"></div>
+  </body>
+</html>
